@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0E1B4D">
+  <title>Sky Zappy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232456F5'/%3E%3Cpath d='M18 4 8 18h6l-2 10 12-15h-7z' fill='%23FFC91F'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="cadre" data-etat="pret">
+    <canvas id="vue" aria-label="Sky Zappy, a 3D plane game"></canvas>
+
+    <div class="bandeau">
+      <p class="bourse"><i class="piece" aria-hidden="true"></i><span id="argent" aria-label="Coins">0</span></p>
+      <p id="record"></p>
+    </div>
+
+    <button id="son" type="button" aria-pressed="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12v8h5l7 6V6l-7 6z" fill="currentColor"/>
+        <path class="ondes" d="M22 12c2 2 2 6 0 8M26 8c4 4 4 12 0 16"/><path class="croix" d="M22 12l7 8M29 12l-7 8"/>
+      </svg>
+    </button>
+
+    <h1 class="logo">Sky<br>Zappy</h1>
+
+    <div class="aide">
+      <svg class="main" viewBox="0 0 48 60" aria-hidden="true">
+        <path d="M18 30V10a5 5 0 0 1 10 0v16l11 3c4 1 6 4 5 8l-3 13c-1 4-4 6-8 6H22c-3 0-5-1-7-4L5 39c-3-4 2-9 6-6z" fill="#fff" stroke="#0E1B4D" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <p>Drag down to stretch the rope, then let go</p>
+      <button id="ouvrir-garage" class="blanc" type="button">Garage</button>
+    </div>
+
+    <div class="tir">
+      <p id="puissance">Pull down</p>
+      <div class="rail"><div id="jauge"></div></div>
+    </div>
+
+    <p class="compteur"><span id="distance">0</span><small>m</small></p>
+    <p class="attrapees"><i class="piece" aria-hidden="true"></i><span id="pieces-vol">+0</span></p>
+    <p id="annonce" aria-live="polite"></p>
+    <div class="reservoir"><p id="conseil" hidden>Drag your finger to steer the plane</p><div id="moteur" hidden>
+      <p id="moteur-texte"></p>
+      <div class="rail"><div id="carburant"></div></div>
+    </div></div>
+
+    <section class="resultat" aria-live="polite">
+      <h2>Distance <span id="nouveau-record" hidden>New record!</span></h2>
+      <p class="grand"><span id="resultat-distance">0</span><small>m</small></p>
+      <p id="resultat-phrase"></p>
+      <dl>
+        <div><dt>Distance</dt><dd id="gain-distance"></dd></div>
+        <div><dt>Coins caught</dt><dd id="gain-pieces"></dd></div>
+        <div id="ligne-bonus"><dt>Record bonus</dt><dd id="gain-bonus"></dd></div>
+        <div class="total"><dt>Coins earned</dt><dd><i class="piece" aria-hidden="true"></i><span id="gain-total"></span></dd></div>
+      </dl>
+      <div class="boutons">
+        <button id="ameliorer" class="bleu" type="button">Upgrade</button>
+        <button id="rejouer" type="button">Play again</button>
+      </div>
+    </section>
+
+    <p id="apercu"></p>
+    <section class="garage" aria-label="Garage">
+      <div id="onglets"></div>
+      <p id="fiche-texte"></p>
+      <p id="fiche-effet"></p>
+      <div id="crans" aria-hidden="true"></div>
+      <button id="acheter" type="button"><i class="piece" aria-hidden="true"></i><span id="acheter-texte"></span></button>
+      <button id="jouer" class="bleu" type="button">Play</button>
+    </section>
+
+    <section class="erreur" role="alert">
+      <h2>Oops!</h2>
+      <p id="erreur-texte"></p>
+    </section>
+    <noscript><p class="sans-js">Turn on JavaScript in your browser to play Sky Zappy.</p></noscript>
+  </main>
+
+  <!-- L'ordre compte : la bibliothèque 3D, les réglages, la logique, l'affichage -->
+  <script src="lib/three.min.js"></script>
+  <script src="config.js"></script>
+  <script src="js/logique/monde.js"></script>
+  <script src="js/logique/jeu.js"></script>
+  <script src="js/logique/progression.js"></script>
+  <script src="js/sauvegarde.js"></script>
+  <script src="js/sons.js"></script>
+  <script src="js/affichage/formes.js"></script>
+  <script src="js/affichage/avion3d.js"></script>
+  <script src="js/affichage/decors3d.js"></script>
+  <script src="js/affichage/ville3d.js"></script>
+  <script src="js/affichage/scene3d.js"></script>
+  <script src="js/affichage/garage3d.js"></script>
+  <script src="js/principal.js"></script>
+</body>
+</html>
